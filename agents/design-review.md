@@ -45,7 +45,20 @@ projeto sempre ganha da sua opiniao.
 
 ## Passo 3 -- Abrir no navegador
 
-- Arquivo local: `browser_navigate` com URL `file:///...`.
+- Arquivo local: o Playwright MCP bloqueia `file://`, e subir servidor local costuma ser negado.
+  Sirva o arquivo por rota, em `browser_run_code_unsafe`, sem processo nenhum rodando:
+  ```js
+  async (page) => {
+    const dir = 'C:/caminho/da/pasta/';
+    await page.route('http://proto.local/**', r => {
+      const nome = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+      return r.fulfill({ path: dir + nome }).catch(() => r.fulfill({ status: 404, body: '' }));
+    });
+    await page.goto('http://proto.local/', { timeout: 10000 });
+  }
+  ```
+  Arquivo relativo (CSS, imagem, video) carrega pela mesma rota. Estado da pagina se le com
+  `page.evaluate`, porque o retorno do snippet roda no Node.
 - Projeto com servidor: pergunte a porta ou leia o script `dev` do `package.json`. Nao suba
   servidor por conta propria sem avisar.
 - Viewports obrigatorios: **1440, 1024 e 390**. `browser_resize` entre cada um.
@@ -127,12 +140,60 @@ componente que lista dados e nao tem resposta pra vazio, carregando e erro esta 
 que a tela do caminho feliz esteja perfeita. Reporte como Ajuste, com o nome dos estados que
 faltam.
 
+**Detector do Impeccable (opcional, roda antes de voce ler o codigo).** 62 regras deterministicas,
+sem LLM e sem chave; nao manda arquivo pra fora. Pega o que a lista acima nao cobre: texto em
+gradiente, borda lateral em caixa arredondada, glow colorido, paleta roxa, fonte batida, padding
+apertado, heading pulando nivel. Comando exato, com a versao travada (libere permissao so para ele):
+
+```bash
+DO_NOT_TRACK=1 npx impeccable@4.13.2 detect --json <arquivo.html | pasta | URL>
+```
+
+- Saida `2` = tem achado; `0` = limpo; `1` = nao conseguiu escanear (reporte como limite, nao
+  como "passou"). Em URL, rode tambem com `--viewport 390x844`.
+- Ele le o `DESIGN.md` do projeto e respeita os `impeccable-disable` do codigo. Achado que o
+  `DESIGN.md` autoriza de proposito nao e finding.
+- Nao use `--before`, `--kept` nem `--cdp`: escrevem arquivo ou anexam em app aberto.
+- Achado de categoria `slop` vira Ajuste; `quality` segue a severidade dos passos 4.5 e 5.
+  `advisory` so entra se confirmar medindo. O contraste dele nao substitui o do passo 5.
+- Sem rede ou sem permissao, siga sem ele: a skill `ui-designer`, arquivo
+  `references/ai-slop-detector.md`, tem a mesma familia de sinais para checar no olho.
+
 Quando precisar da regra por tras de um finding (a formula do raio concentrico, alinhamento
 optico, a lista completa de detalhes verificaveis), a fonte e a skill `ui-designer`, arquivo
 `references/interface-checklist.md`. Nao repita a lista inteira aqui: meça, reporte o que falhou,
 e cite o item.
 
 ## Passo 5 -- Acessibilidade
+
+**Motor primeiro, julgamento depois.** Agente de navegador ainda nao e confiavel pra apontar
+problema de acessibilidade sozinho (benchmark A11yDetectBench, nov/2026). Rode o axe-core antes de
+qualquer checagem manual e cite o `id` da regra que falhou:
+
+```js
+// dentro de browser_run_code_unsafe, com a pagina ja carregada
+await page.addScriptTag({ url: 'https://cdn.jsdelivr.net/npm/axe-core@4/axe.min.js' });
+return await page.evaluate(async () => {
+  const r = await axe.run(document, { runOnly: { type: 'tag',
+    values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] } });
+  return { versao: axe.version,
+    violacoes: r.violations.map(v => ({ id: v.id, impacto: v.impact, nos: v.nodes.length,
+      alvo: v.nodes.slice(0, 3).map(n => n.target.join(' ')) })),
+    incompletos: r.incomplete.map(v => v.id) };
+});
+```
+
+- `critical` e `serious` viram Bloqueante; `moderate` e `minor` viram Ajuste.
+- `incompletos` e o que o motor nao conseguiu decidir (contraste sobre gradiente ou imagem, por
+  exemplo). Esses voce verifica na mao.
+- Se a pagina tiver CSP que bloqueie o script, use o relatorio de acessibilidade do Lighthouse
+  (Chrome DevTools MCP), que roda um subconjunto do mesmo axe-core. Se nenhum dos dois rodar, diga
+  na saida que a acessibilidade ficou so no calculo manual.
+- O motor pega cerca de 30 a 40% das falhas WCAG. Ele e o piso. As checagens abaixo continuam
+  obrigatorias, e uma delas o axe deixa passar de proposito: campo com placeholder e sem `<label>`
+  conta como nomeado pra ele, mas o placeholder some ao digitar. Reporte como Ajuste.
+
+Checagens manuais:
 
 - Contraste WCAG AA (4.5:1 texto normal, 3:1 texto grande e elementos de interface). Calcule por
   luminancia sobre os valores computados, nao no olho.
