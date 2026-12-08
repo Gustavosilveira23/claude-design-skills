@@ -61,6 +61,10 @@ Before generating any UI, read the project's existing patterns:
   competing values.
 - **Component library exists?** Compose from it. Only create new components when
   the library genuinely lacks what's needed.
+- **Native before library.** Before writing JS for a modal, dropdown, tooltip,
+  scroll effect or styled select, check whether the browser ships it. Which
+  primitives are safe everywhere and which still need a fallback:
+  [references/web-platform.md](references/web-platform.md).
 - **No system exists?** Default to refined minimalism: generous whitespace,
   limited palette, clear type hierarchy. Add at least one intentional personality
   choice (an accent color, a type treatment, a distinctive empty state).
@@ -227,6 +231,8 @@ tertiary treatment.
 - Actions: bottom-right, primary action on the right
 - Focus trap: Tab cycles within modal only
 - Escape key closes the modal
+- In plain HTML, `<dialog>` opened with `showModal()` gives you both of the above
+  without a line of JS
 
 For complete component specifications, sizing tables, state definitions, and
 anatomy diagrams, see
@@ -385,7 +391,9 @@ wrong judgment. Rules produce consistency; only the eye catches proportion.
    DevTools MCP, screenshot the component or page, and look at it.
 2. **No server, but the project has a dev command** -> start it, wait for ready,
    then step 1. Stop it after if you started it.
-3. **Standalone HTML / prototype** -> open the file directly and screenshot.
+3. **Standalone HTML / prototype** -> open the file and screenshot. The
+   Playwright MCP blocks `file://` URLs: serve the file through `page.route` in
+   `browser_run_code_unsafe` (the recipe is in the `design-review` agent, Step 3).
 4. **Cannot render** (no runnable app, component needs data or auth you do not
    have, environment refuses) -> say so in one line, state that visual
    verification was skipped and why, and run the rest of Step 6 as usual.
@@ -565,3 +573,5 @@ such. The ones that come from a standard or a study:
 - **AI slop patterns:** Impeccable (credited in references/ai-slop-detector.md)
 - **Interface details:** Rauno Freiberg and Jakub Krehel (credited in
   references/interface-checklist.md)
+- **Native primitives and browser status:** Modern Web Guidance (Chrome, Edge,
+  Firefox, MDN) and MDN (credited in references/web-platform.md)

@@ -7,11 +7,18 @@ the whole list up front.
 
 ## The three tiers of effort (detail)
 
-### Tier 1 -- DOM, CSS, Framer Motion
+### Tier 1 -- DOM, CSS, Motion (ex-Framer Motion)
 HTML elements animated: fade, translate, stagger, route transitions, text
 entrances. Cheap, accessible, great for SEO. Covers section reveals, button
 hover, text entrance. **Limit:** cannot draw a particle, distort an image, or do
 3D.
+
+Before any library, check whether CSS alone does it. Scroll-driven animations
+(`animation-timeline: view()` / `scroll()`) run in every engine since Interop
+2026, off the main thread, with zero JS: enough for most reveals and scroll
+progress. `@starting-style` animates elements in from `display: none`. Which
+platform features are safe everywhere is tracked in the `ui-designer` skill,
+`references/web-platform.md`.
 
 ### Tier 2 -- Canvas 2D
 A surface you paint by code. Particles, point fields, mouse-reactive lines,
@@ -32,17 +39,28 @@ shader looks without writing GLSL, see [shaders.md](shaders.md).
 In a React/Next project, prefer the component versions so 3D becomes a `<mesh>`
 in your JSX instead of a parallel script fighting React.
 
+- **Simple scroll reveal or progress bar** -> native CSS scroll-driven
+  animations, no library. Wrap in `@media (prefers-reduced-motion: no-preference)`.
 - **Scroll-tied animation and precise timelines** -> `gsap` + `@gsap/react`
   (the `useGSAP` hook) + the `ScrollTrigger` plugin. Industry standard for scroll
-  choreography.
+  choreography: reach for it when you need pinning, scrubbed multi-step
+  timelines or sequencing that CSS cannot express. GSAP and all its plugins
+  (ScrollTrigger, SplitText) are free to use.
 - **Buttery smooth scroll** -> `lenis` (React wrapper `lenis/react`, `<ReactLenis>`).
   This is the premium-feel scroll. Cheap to add, big effect.
 - **3D in the browser, in React** -> `@react-three/fiber` (Three.js as components,
   aka R3F) + `@react-three/drei` (ready-made helpers: camera, lights, 3D text,
   controls).
 - **Post-processing (bloom, blur, glitch)** -> `@react-three/postprocessing`.
-- **UI animations you may already have** -> `framer-motion`. It handles tier 1
-  well; keep it or replace with CSS/GSAP depending on the project.
+- **UI animations and gestures** -> `motion` (motion.dev, formerly
+  `framer-motion`). It is no longer React-only: `animate()`, `scroll()` and
+  `inView()` work in plain HTML, so a standalone prototype can import it as an
+  ES module from a CDN (`https://cdn.jsdelivr.net/npm/motion@latest/+esm`)
+  without a build. The core is MIT. Late 2026 added press gestures (count, hold,
+  repeat) and pinch/rotate. **Paid (Motion+):** `splitText`, the `FX` component
+  (live HTML drawn in a WebGPU canvas), Carousel, Ticker. Check the licence before
+  using a Motion+ API in client work; for split-text headlines GSAP SplitText is
+  the free route.
 
 **Do NOT start with:** raw GLSL from scratch, 3D physics (Rapier/Cannon), WebGPU.
 Great, but the top of the mountain -- reach them after R3F and GSAP feel natural.
@@ -95,6 +113,8 @@ Aligned to a Figma -> implementation flow.
 - **GSAP docs + ScrollTrigger** -- `gsap.com/docs`. Focus on ScrollTrigger and
   the `useGSAP` hook.
 - **Lenis** -- `github.com/darkroomengineering/lenis`. Quick smooth-scroll setup.
+- **Motion docs + changelog** -- `motion.dev/docs`, `motion.dev/changelog`. The
+  changelog marks which APIs are Motion+ (paid).
 - **Codrops** -- `tympanus.net/codrops`. Agency-effect tutorials (image hover,
   WebGL transitions) with open code. Great for stealing parameter references.
 - **Awwwards / Godly** -- visual reference hunting. Found an effect? Bring the

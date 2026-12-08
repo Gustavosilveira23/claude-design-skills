@@ -66,7 +66,7 @@ maintenance than the last.
 
 | Tier | Tool | Buys you | Cost |
 |------|------|----------|------|
-| **1 -- DOM / CSS / Framer Motion** | HTML elements animated | fades, translate, stagger, route transitions, reveals, hover | cheap, accessible, SEO-safe |
+| **1 -- DOM / CSS / Motion** | HTML elements animated (native CSS scroll-driven animations first) | fades, translate, stagger, route transitions, reveals, hover | cheap, accessible, SEO-safe |
 | **2 -- Canvas 2D** | pixels painted by code | particles, point fields, generative noise, mouse-reactive lines | runs on CPU; a few thousand moving particles already tax mobile |
 | **3 -- WebGL (Three.js / shaders)** | GPU compute | liquid image distortion, millions of particles, 3D scenes | big bundle, careful mobile handling, GLSL is a second language |
 

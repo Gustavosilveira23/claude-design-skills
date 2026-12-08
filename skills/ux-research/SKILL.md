@@ -271,6 +271,12 @@ ones would suffice.
 For detailed method cards with sample sizes, timelines, and expected outputs,
 see [references/research-methods.md](references/research-methods.md).
 
+**Synthetic users and AI-moderated interviews** are offered by tools as methods.
+Synthetic users only pilot instruments and generate hypotheses, never evidence.
+AI moderation fits wide, shallow questions at scale, not discovery. The cards
+with the 2026 evidence are in the same file, under "AI Stand-ins and AI
+Moderation".
+
 ---
 
 ## Step 6: Define Outputs (BEFORE Starting Research)
@@ -614,4 +620,5 @@ is more appropriate, say so directly.
 - **NEVER** create recommendations without traceable fact -> insight chains
 - **NEVER** summarize interviews without preserving key verbatim quotes
 - **NEVER** assume opinions are behaviors -- "I would use it" is not evidence of usage
+- **NEVER** count a synthetic user's answer as evidence -- it can pilot a script, not support a recommendation
 - **NEVER** let sample size anxiety block small-splash-zone research -- 5 interviews is enough for many decisions

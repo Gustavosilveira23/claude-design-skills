@@ -10,6 +10,7 @@ This file is deliberately different from the other references:
 | `component-taste.md` | What should this component be? |
 | `polish-and-craft.md` | What effect makes it feel premium? |
 | `ai-slop-detector.md` | What makes it look generated? |
+| `web-platform.md` | Native or library, and in which browsers does it work? |
 | **this file** | **What detail is measurably missing?** |
 
 Use it when polish is the task and "it looks off" is the complaint. Judgment

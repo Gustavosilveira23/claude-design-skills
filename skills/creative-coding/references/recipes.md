@@ -29,9 +29,10 @@ sync bridge) so scroll-driven animations match the smoothed scroll.
 
 ## 2 -- Scroll reveals (tier 1, low effort)
 
-Elements enter as they hit the viewport. Start from CSS/IntersectionObserver;
-level up with GSAP ScrollTrigger timelines for finer control of when and how each
-element enters.
+Elements enter as they hit the viewport. Start from CSS: `animation-timeline:
+view()` runs in every engine and needs no JS. Level up with GSAP ScrollTrigger
+timelines only when you need finer control of when and how each element enters
+(sequencing, pinning, scrub).
 
 ```
 Animate the entrance of the [cards/sections] as they enter the viewport:

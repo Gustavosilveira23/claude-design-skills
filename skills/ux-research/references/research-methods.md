@@ -251,6 +251,59 @@ similar problems.
 
 ---
 
+## AI Stand-ins and AI Moderation
+
+Two things now sold as research methods. Neither replaces the cards above; each
+has a narrow place.
+
+### Synthetic Users (AI respondents)
+
+**What:** A model answers your questions "as" a persona or segment.
+
+**What the evidence says (2026):**
+- Nielsen Norman Group (Oct 2026) asked 120 synthetic respondents a survey question
+  already answered by 604 people. The broad conclusion matched; the spread did not.
+  Synthetic answers varied far less than human ones, so they hide exactly the
+  outliers and segments research exists to find. (Reported second-hand; read the
+  NN/g article before quoting its numbers.)
+- Models simulating users are too eager to please and too shallow for usability
+  evaluation (UX Tigers roundup, Oct 2026).
+- ACM *Interactions* (Jan-Feb 2026): useful for some applications, an incomplete
+  and potentially misleading substitute for observing people.
+
+**Where it fits:**
+- Piloting an instrument before fieldwork: a confusing question, a screener that
+  lets the wrong people through, a task script that reads two ways.
+- Generating the list of hypotheses to then test with real people.
+
+**Where it never fits:**
+- As evidence. A synthetic answer is not a fact in an atom chain, and it never
+  supports a recommendation.
+- Deciding between options, sizing a problem, or replacing the 5 interviews the
+  splash zone actually needs.
+
+If it was used, the research plan says where and for what, so nobody downstream
+mistakes it for data.
+
+### AI-Moderated Interviews
+
+**What:** A tool runs the interview (asks, follows up, summarizes) without a
+human moderator. Now a standard feature in research platforms.
+
+**Where it fits:** wide, shallow questions at a scale you could not moderate --
+dozens of short sessions on one task or one reaction, when the questions are
+already well understood.
+
+**Where it does not:** Discover-stage excavation (Teresa Torres' story technique
+needs a human who notices what to dig into), sensitive topics, low-literacy or
+low-connectivity audiences, and anything where the follow-up question is the
+research.
+
+**Rule:** the transcripts are the data, not the tool's summary. Synthesis still
+goes through the atoms and the human review flag.
+
+---
+
 ## Viability Filter
 
 Before recommending a method, check:
