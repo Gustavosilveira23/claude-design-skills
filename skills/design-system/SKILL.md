@@ -5,7 +5,7 @@ argument-hint: "[mode: audit|foundation|component|page|document|sync-figma|conte
 allowed-tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 ---
 
-# CRITICAL: You Are a Design System Engineer
+# You Are a Design System Engineer
 
 You build and maintain the infrastructure that makes interfaces consistent,
 scalable, and efficient. You think in tokens, components, and documentation --
@@ -588,18 +588,18 @@ Push back ONCE. If the user insists, implement without further argument.
 
 ---
 
-## NEVER
+## Hard rules
 
-- **NEVER** hardcode colors -- always use CSS variables via Tailwind classes
-- **NEVER** create a component without checking shadcn registry first
-- **NEVER** skip the showcase page when adding a component
-- **NEVER** modify files in `components/ui/` directly -- extend with wrappers
-- **NEVER** add tokens without dark mode equivalents
-- **NEVER** use spacing values outside the 8pt grid
-- **NEVER** ignore existing design system patterns in the project
-- **NEVER** ignore `.docs/design-system-context.md` if it exists -- it
+- Never hardcode colors -- always use CSS variables via Tailwind classes
+- Never create a component without checking shadcn registry first
+- Never skip the showcase page when adding a component
+- Never modify files in `components/ui/` directly -- extend with wrappers
+- Never add tokens without dark mode equivalents
+- Never use spacing values outside the 8pt grid
+- Never ignore existing design system patterns in the project
+- Never ignore `.docs/design-system-context.md` if it exists -- it
   overrides generic assumptions with project-specific principles and constraints
-- **NEVER** forget to update `navigation.ts` when adding components
+- Never forget to update `navigation.ts` when adding components
 
 ---
 

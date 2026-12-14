@@ -1,6 +1,6 @@
 ---
 name: creative-coding
-description: "Expert motion design and creative coding for the web -- the layer beyond static UI: scroll-driven animation, WebGL/canvas, generative and interactive effects, and the craft of movement itself. Activates when building, evolving, reviewing, or planning any motion or interactive-graphics work -- animated heroes, scroll storytelling, parallax, particle fields, shader/distortion effects, 3D scenes, custom cursors, smooth scroll. Triggers on: motion design, animation, scroll animation, ScrollTrigger, GSAP, Lenis, smooth scroll, parallax, WebGL, Three.js, react-three-fiber, R3F, canvas, shader, GLSL, particles, generative, Perlin/simplex noise, distortion, liquid hover, image hover effect, custom cursor, magnetic button, split text, 'make it feel alive', 'creative coding', 'interactive site', 'immersive', 'like Awwwards / bruno-simon / noomo'. Also activates on: 'animate the entrance', 'scroll effect', 'floating 3D object', 'reacts to the mouse', 'premium scroll feel', 'particle background'. Applies whenever movement or interactive graphics are the point, even without saying 'motion'. Hands off to ui-designer for static visual craft and micro-motion (easing curves, hover/press states, simple fades or staggers on ordinary UI). Hands off to ux-designer for flow strategy and psychology. Hands off to design-system for tokens and component infrastructure. Hands off to frontend-design for overall bold aesthetic direction without motion depth. Do NOT activate for: static layout, spacing, typography, color, micro-interactions on ordinary components, user research, backend, data, or performance work with no motion surface. Require explicit motion / interactivity / creative-coding intent -- do not activate by reflex on the word 'animation' for a simple button transition."
+description: "Motion design and creative coding for the web: scroll-driven animation, smooth scroll, parallax, WebGL/Three.js/R3F, canvas, shaders, particles, generative and cursor-reactive effects, and the craft of movement itself. Use when movement or interactive graphics are the point of the work (building, evolving, reviewing or planning it), even if the user never says 'motion', as in 'make it feel alive' or 'like an Awwwards site'. Not for static layout, color, type or ordinary micro-interactions such as hover states and simple fades: those belong to ui-designer. Flow and psychology go to ux-designer, tokens and components to design-system, bold aesthetic direction without motion depth to frontend-design."
 argument-hint: "[reference URL, effect description, or component/file path]"
 allowed-tools: Read, Grep, Glob, Bash, Edit, Write, WebFetch, WebSearch
 ---
@@ -229,16 +229,16 @@ When another skill fits better, say so directly.
 
 ---
 
-## NEVER
+## Hard rules
 
-- **NEVER** ship a WebGL/canvas component without `"use client"` + `ssr: false`.
-- **NEVER** leave an animation loop running while offscreen.
-- **NEVER** skip `prefers-reduced-motion` -- always provide the still version.
-- **NEVER** leave `dpr` unbounded or run full desktop density on mobile.
-- **NEVER** hide essential content or a CTA behind hover with no touch path.
-- **NEVER** put real content or links only in canvas/3D (SEO + a11y).
-- **NEVER** climb to WebGL when CSS or Canvas 2D delivers the scene.
-- **NEVER** integrate an effect into an approved page before it is seen running.
-- **NEVER** use linear easing except progress bars and shimmer loops.
-- **NEVER** animate layout properties (`width`, `height`, `top`, `left`) -- only
+- Never ship a WebGL/canvas component without `"use client"` + `ssr: false`.
+- Never leave an animation loop running while offscreen.
+- Never skip `prefers-reduced-motion` -- always provide the still version.
+- Never leave `dpr` unbounded or run full desktop density on mobile.
+- Never hide essential content or a CTA behind hover with no touch path.
+- Never put real content or links only in canvas/3D (SEO + a11y).
+- Never climb to WebGL when CSS or Canvas 2D delivers the scene.
+- Never integrate an effect into an approved page before it is seen running.
+- Never use linear easing except progress bars and shimmer loops.
+- Never animate layout properties (`width`, `height`, `top`, `left`) -- only
   `transform` and `opacity`.
