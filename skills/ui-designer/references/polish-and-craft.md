@@ -93,6 +93,59 @@ indigo/purple-to-pink range: that is the palette CC-01 flags.
 
 ## Animation CSS Reference
 
+### Motion numbers (single source)
+
+This section owns every duration, curve and magnitude value in these skills.
+`ui-designer`, `ux-designer`, `design-system` and `creative-coding` cite it
+instead of keeping their own table. If another file disagrees, this one wins and
+the other file is the bug.
+
+**Duration steps**
+
+| Token | Value | Use | Range in practice |
+|---|---|---|---|
+| `--duration-fast` | 100ms | Hover, press, toggle, color change | 100-150ms |
+| `--duration-base` | 200ms | Tooltip, popover, dropdown, accordion | 150-250ms |
+| `--duration-slow` | 300ms | Dialog, sheet, side panel entering | 250-300ms |
+| none | 300-400ms | Page or route transition (brand pages up to 500ms) | |
+
+- Direct feedback to a pointer or a key (the fast step) never passes ~200ms.
+  Slower reads as lag.
+- Exit is one step faster than enter: a dialog enters at slow and leaves at
+  base (200ms).
+- Stagger: 50-80ms between items of one group, ~100ms between sections.
+- Skeleton shimmer: 1500ms loop, linear.
+
+**Magnitude**
+
+- Dialogs and popovers scale from 0.95-0.96 to 1. Never from 0, and not from
+  0.8.
+- A button presses to ~0.96.
+- Entering elements translate 8-12px, not 40px.
+
+**Curves**
+
+| Situation | Family |
+|---|---|
+| Entering | ease-out |
+| Leaving | ease-in |
+| Moving or resizing in place | ease-in-out |
+| Progress, shimmer, marquee | linear |
+| Dragged or dismissible | spring, no bounce |
+
+Two sets of values are valid. Pick one per project and tokenize it; do not mix
+them on one screen.
+
+| Family | Standard | Expo |
+|---|---|---|
+| ease-out | `cubic-bezier(0, 0, 0.2, 1)` | `cubic-bezier(0.16, 1, 0.3, 1)` |
+| ease-in | `cubic-bezier(0.4, 0, 1, 1)` | `cubic-bezier(0.7, 0, 0.84, 0)` |
+| ease-in-out | `cubic-bezier(0.4, 0, 0.2, 1)` | `cubic-bezier(0.65, 0, 0.35, 1)` |
+
+Standard is what Tailwind's `ease-out`, `ease-in` and `ease-in-out` utilities
+resolve to, so a shadcn project is already on it. Expo lands harder and is the
+set the CSS below uses.
+
 ### Easing Functions
 ```css
 :root {

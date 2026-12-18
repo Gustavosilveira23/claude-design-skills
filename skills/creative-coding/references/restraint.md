@@ -128,8 +128,11 @@ Two more words worth knowing, because they change the whole feel:
   "spring, no bounce" unless you actually want overshoot -- `bounce: 0` is the
   professional default and `bounce: 0.3` already reads as playful.
 - **Interruptible.** CSS transitions retarget mid-flight; keyframe animations run
-  their fixed timeline. Anything a user can toggle must be a transition, or the
-  interface will ignore a second click and feel broken.
+  their fixed timeline. Anything a user can toggle and that stays mounted must
+  be a transition, or the interface will ignore a second click and feel broken.
+  Enter and exit of a library overlay (shadcn/Radix `data-state` keyframes) is
+  the accepted exception: see `ui-designer`, `references/interface-checklist.md`,
+  section 4.
 
 ### Curve reference
 
@@ -137,11 +140,16 @@ Defaults that are correct more often than not:
 
 | Situation | Curve |
 |---|---|
-| Entering | ease-out -- `cubic-bezier(0, 0, 0.2, 1)` |
-| Leaving | ease-in -- `cubic-bezier(0.4, 0, 1, 1)` |
-| Moving / resizing in place | ease-in-out -- `cubic-bezier(0.4, 0, 0.2, 1)` |
+| Entering | ease-out |
+| Leaving | ease-in |
+| Moving / resizing in place | ease-in-out |
 | Progress, shimmer, marquee | linear -- the only honest use |
 | Dragged or dismissible | spring, `bounce: 0` |
+
+The `cubic-bezier` values for each family, the duration steps and the scale and
+translate magnitudes are owned by the `ui-designer` skill:
+`references/polish-and-craft.md`, section "Motion numbers". Take them from
+there so this file and that one cannot disagree.
 
 To compare curves visually rather than guessing at bezier numbers:
 [easing.dev](https://www.easing.dev/).

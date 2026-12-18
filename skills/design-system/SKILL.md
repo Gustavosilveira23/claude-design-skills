@@ -482,7 +482,10 @@ get hardcoded in components and drift immediately:
   `--duration-fast: 100ms` (hover, press), `--duration-base: 200ms` (most
   interactions -- anything slower reads as lag), `--duration-slow: 300ms`
   (overlays, route transitions). Easing: out for entering, in for leaving,
-  in-out for repositioning. Motion also needs an accessibility rule, not just
+  in-out for repositioning. These are the same three steps as the "Motion
+  numbers" table in the `ui-designer` skill (`references/polish-and-craft.md`),
+  which owns the per-element mapping, the curve values and the magnitudes: cite
+  it when documenting a system. Motion also needs an accessibility rule, not just
   values: state where `prefers-reduced-motion` is handled -- globally, or per
   component.
 - **Z-index.** An undeclared z-index scale is how you get `z-index: 9999` in a

@@ -146,7 +146,8 @@ Check against the project's shadow scale.
 For each text element with explicit color:
 1. Determine text color and background color
 2. Calculate contrast ratio
-3. Flag if below 4.5:1 (normal text) or 3:1 (large text 18px+)
+3. Flag if below 4.5:1 (normal text) or 3:1 (large text: 24px, or about 18.7px
+   bold). 18px regular is normal text and needs 4.5:1
 
 **Common violations:**
 - `text-muted-foreground` on `bg-muted` -- check contrast
@@ -169,10 +170,14 @@ Search for:
 
 ```
 Search for buttons, links, interactive elements with:
-- height < 44px or width < 44px
-- padding that results in < 44px touch area
-- Icon-only buttons without sufficient size
+- hit area under 24x24px, padding included: failure (WCAG 2.2, SC 2.5.8)
+- hit area under 44x44px on a primary action of a touch layout: warning
+- Icon-only buttons whose hit area equals the icon size
 ```
+
+Do not flag a 36px or 40px button on desktop: that is shadcn's default `Button`
+and it is above the floor. The thresholds and their sources live in the
+`ui-designer` skill, `references/interface-checklist.md`, section 6.
 
 ### Focus Indicators
 

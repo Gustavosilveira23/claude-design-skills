@@ -94,18 +94,20 @@ import { Badge } from "@/components/ui/badge"
 // Import from EXISTING design system components
 import { InsightCard } from "@/components/ui/insight-card"
 
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { AppSidebar } from "@/components/app-sidebar"
+
 export default function PageName() {
   return (
-    <div className="flex min-h-screen">
-      {/* Sidebar (if present) */}
-      <aside className="w-64 border-r bg-sidebar">
-        {/* Sidebar content */}
-      </aside>
+    <SidebarProvider>
+      {/* Sidebar (if present): composed from the shadcn Sidebar parts */}
+      <AppSidebar />
 
       {/* Main content */}
       <main className="flex-1">
         {/* Header */}
-        <header className="border-b p-4">
+        <header className="flex items-center gap-2 border-b p-4">
+          <SidebarTrigger />
           {/* Header content */}
         </header>
 
@@ -114,10 +116,26 @@ export default function PageName() {
           {/* Sections */}
         </div>
       </main>
-    </div>
+    </SidebarProvider>
   )
 }
 ```
+
+**Sidebar: import it, do not hand-roll an `<aside>`.** Step 2 already maps the
+navigation to the shadcn `Sidebar`; the page has to use it. What the component
+gives you (shadcn docs, Sidebar):
+
+- `collapsible="offcanvas"` (default) slides the whole sidebar away, `"icon"`
+  collapses it to an icon rail, `"none"` keeps it fixed.
+- On mobile it renders inside a `Sheet`, opened by `SidebarTrigger`. That
+  trigger is the route to navigation on a phone, so it stays in the header at
+  every width.
+- Width comes from `--sidebar-width` (16rem) and `--sidebar-width-mobile`
+  (18rem), overridable on `SidebarProvider`.
+- `useSidebar()` exposes `isMobile`, `openMobile` and `toggleSidebar` when a
+  custom control needs them.
+
+No sidebar on the page: drop the provider and the trigger and keep `<main>`.
 
 ### Styling rules
 
@@ -147,16 +165,18 @@ Design mobile-first, then enhance for larger screens.
 
 | Breakpoint | Width | Layout |
 |-----------|-------|--------|
-| Mobile | < 768px | Single column, sidebar hidden, full-width elements |
-| Tablet | 768-1024px | Sidebar as overlay or mini, 2 columns where appropriate |
+| Mobile | < 768px | Single column, sidebar off-canvas behind a visible trigger (or a bottom nav), full-width elements |
+| Tablet | 768-1024px | Sidebar as overlay or icon rail, 2 columns where appropriate |
 | Desktop | > 1024px | Full layout as designed |
 
 ### Common responsive patterns
 
-```tsx
-{/* Sidebar: hidden on mobile, visible on desktop */}
-<aside className="hidden md:block md:w-64">
+**Navigation never disappears.** `hidden md:block` on a sidebar removes every
+route on a phone. Anything hidden below a breakpoint needs a visible way back
+at that width: the `SidebarTrigger` that opens it as a sheet, or a bottom nav.
+Every task reachable on desktop is reachable on mobile.
 
+```tsx
 {/* Grid: 1 col mobile, 2 cols tablet, 3 cols desktop */}
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 
@@ -168,9 +188,12 @@ Design mobile-first, then enhance for larger screens.
 ```
 
 ### Mobile considerations
-- Touch targets: minimum 44x44px
+- Touch targets: 44x44px on touch where the layout allows, never under 24x24px.
+  The rule and its sources live in the `ui-designer` skill,
+  `references/interface-checklist.md`, section 6
 - No hover-only interactions
-- Bottom navigation if sidebar collapses
+- Sidebar opens from a trigger as a sheet, or a bottom nav replaces it (5
+  destinations at most). Never neither
 - Full-width cards and inputs
 - Simplified data displays (hide non-essential columns)
 
@@ -199,7 +222,9 @@ After building the page, run these checks:
 ### Accessibility
 
 - [ ] Color contrast 4.5:1 for text
-- [ ] Touch targets 44x44px minimum
+- [ ] Touch targets never under 24x24px; 44x44px on touch where the layout
+      allows (`ui-designer`, `interface-checklist.md`, section 6)
+- [ ] Navigation reachable at 375px (trigger or bottom nav visible)
 - [ ] Semantic HTML (headings, nav, main, aside)
 - [ ] Keyboard navigable
 - [ ] Images have alt text

@@ -128,9 +128,15 @@ Leia assim:
 4. **Bypass de token.** `grep -rnE "#[0-9a-fA-F]{3,8}" src/ --include=*.tsx --include=*.css` fora
    do arquivo que define os tokens. Todo hex solto em componente e drift -- o tema muda e ele fica.
 5. **Motion mecanico.** `transitionAll > 0` e falha direta: anima propriedade que ninguem
-   escolheu. Cheque tambem duracao de interacao acima de ~200ms (le como lentidao) e
-   `animation`/keyframes em qualquer coisa que o usuario possa alternar -- keyframe nao aceita
-   interrupcao, entao o segundo clique e ignorado e a interface parece travada.
+   escolheu. Cheque tambem a duracao: resposta direta (hover, press, toggle) acima de ~200ms le
+   como lentidao; overlay acima de ~300ms tambem. E `animation`/keyframes em qualquer coisa que o
+   usuario possa alternar e que continua montada (switch, chevron, hover, sidebar que recolhe) --
+   keyframe nao aceita interrupcao, entao o segundo clique e ignorado e a interface parece travada.
+   **Nao e finding:** entrada e saida de overlay de biblioteca. Dialog, Sheet, Popover, Dropdown e
+   Tooltip do shadcn/Radix rodam `animate-in`/`animate-out` em `data-state` de proposito; ali so a
+   duracao fora da tabela conta. A regra, a excecao e os numeros moram na skill `ui-designer`:
+   `references/interface-checklist.md` (secao 4) e `references/polish-and-craft.md` ("Motion
+   numbers").
 6. **Overflow horizontal.** `overflowX: true` em 390px e bloqueante. Barato de medir, comum, e
    ninguem testa.
 

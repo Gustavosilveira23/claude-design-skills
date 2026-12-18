@@ -36,9 +36,9 @@ Read when establishing or auditing a visual design system.
 --gray-100: #F5F5F5;  /* subtle backgrounds */
 --gray-200: #E5E5E5;  /* borders, dividers */
 --gray-300: #D4D4D4;  /* disabled elements */
---gray-400: #A3A3A3;  /* placeholder text */
---gray-500: #737373;  /* secondary text */
---gray-600: #525252;  /* icons */
+--gray-400: #A3A3A3;  /* decorative only: 2.52:1 on white, FAILS AA. Not for placeholder or any text a user reads */
+--gray-500: #737373;  /* secondary text, placeholder: 4.74:1 on white, 4.54 on gray-50, 4.35 on gray-100 (FAILS there) */
+--gray-600: #525252;  /* icons, secondary text on gray-100: 7.81:1 on white, 7.17 on gray-100 */
 --gray-700: #404040;  /* body text */
 --gray-800: #262626;  /* headings */
 --gray-900: #171717;  /* primary text */
@@ -53,10 +53,15 @@ Read when establishing or auditing a visual design system.
 --dark-surface-3: #282828;  /* highest elevation */
 --dark-border: rgba(255,255,255,0.08);  /* subtle borders */
 --dark-border-hover: rgba(255,255,255,0.12);
---dark-text-primary: #F5F5F5;
---dark-text-secondary: #A3A3A3;
---dark-text-tertiary: #737373;
+--dark-text-primary: #F5F5F5;    /* 18.16:1 on --dark-bg, 13.52 on surface-3 */
+--dark-text-secondary: #A3A3A3;  /* 7.85:1 on --dark-bg, 5.84 on surface-3 */
+--dark-text-tertiary: #737373;   /* 4.18:1 on --dark-bg, 3.11 on surface-3: FAILS AA for text. Disabled or decorative only */
 ```
+
+Ratios are WCAG 2, measured against the surface named. Each one is written
+next to its token because `interface-checklist.md` (section 3) requires it: a
+failing step with no number beside it gets read as "subtle" and ends up on a
+caption. Placeholder is text and needs 4.5:1 like any other.
 
 **Dark mode rules:**
 - Elevation = lighter surfaces (not shadows)

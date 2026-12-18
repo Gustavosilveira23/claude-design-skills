@@ -143,7 +143,8 @@ Must match button heights in the same size class. A 40px button next to a
 - Actions: bottom-right, primary on the right
 - Focus trap: Tab cycles within modal only
 - Escape key closes
-- Enter: 250-300ms ease-out, exit: 200ms ease-in
+- Enter at the slow step with ease-out, exit one step faster with ease-in
+  (values: `polish-and-craft.md`, "Motion numbers")
 - Click backdrop to close (non-destructive modals only)
 
 ---

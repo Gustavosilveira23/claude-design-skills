@@ -94,16 +94,10 @@ work because the eye follows the line. Horizontal carousels leverage this.
 
 ## Animation Timing Reference
 
-| Element | Duration | Easing |
-|---|---|---|
-| Button hover/press | 100-150ms | ease-out |
-| Tooltip appear | 150-200ms | ease-out |
-| Dropdown open | 200-250ms | ease-out |
-| Modal enter | 250-300ms | ease-out |
-| Modal exit | 200ms | ease-in |
-| Page transition | 300-400ms | ease-in-out |
-| Skeleton shimmer | 1500ms loop | linear |
-| Stagger between items | 50-80ms | — |
+The numbers live in one place: the `ui-designer` skill,
+`references/polish-and-craft.md`, section "Motion numbers" (duration steps per
+element, curves, magnitudes, stagger). This file keeps only the reasoning, so
+the two cannot drift apart again.
 
 **Rules:**
 - Closing is always faster than opening
@@ -111,13 +105,8 @@ work because the eye follows the line. Horizontal carousels leverage this.
 - Animate only `transform` and `opacity` (GPU-accelerated)
 - `prefers-reduced-motion: reduce` → remove non-essential animation
 
-**CSS easing values:**
-```css
---ease-out: cubic-bezier(0.16, 1, 0.3, 1);
---ease-in: cubic-bezier(0.7, 0, 0.84, 0);
---ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
---spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-```
+**CSS easing values:** same owner, `polish-and-craft.md`, "Motion numbers" and
+"Easing Functions".
 
 ---
 

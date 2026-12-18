@@ -331,15 +331,16 @@ Motion is UX, not decoration. Every animation must answer a question:
 - **What should I look at?** (attention direction)
 
 ### Timing Principles
-- Micro-interactions: 100-150ms (feels instant)
-- Tooltips, popovers: 150-200ms
-- Panels, expands: 200-300ms
-- Page transitions: 300-500ms
+- Feedback for a direct action has to feel instant: hover, press and toggle
+  land in ~100-200ms
+- The larger the surface that moves, the longer it may take: tooltip, then
+  panel, then page
 - Closing is always faster than opening
 - NEVER use linear easing except for progress bars
 
-For detailed timing tables, easing functions, and CSS animation patterns, see
-[references/psychology-deep-dive.md](references/psychology-deep-dive.md).
+The per-element durations, curves and CSS are owned by the `ui-designer` skill:
+`references/polish-and-craft.md`, section "Motion numbers". Cite that table;
+do not restate the values here.
 
 ---
 

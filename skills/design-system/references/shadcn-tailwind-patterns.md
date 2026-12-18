@@ -66,7 +66,7 @@ components.json          # shadcn configuration
 | Config | `tailwind.config.js/ts` | `@theme inline {}` in CSS |
 | Import | `@tailwind base/components/utilities` | `@import "tailwindcss"` |
 | CSS vars | Via `theme.extend.colors` | Via `@theme inline` block |
-| Dark mode | `darkMode: 'class'` in config | Built-in `.dark` class support |
+| Dark mode | `darkMode: 'class'` in config | `dark:` follows `prefers-color-scheme` by default; a `.dark` class needs `@custom-variant` (below) |
 | PostCSS | `tailwindcss` plugin | `@tailwindcss/postcss` plugin |
 
 ### Tailwind CSS 4 Token Mapping
@@ -74,10 +74,14 @@ components.json          # shadcn configuration
 ```css
 @import "tailwindcss";
 
+/* Without this line every `dark:` utility follows the OS setting and ignores
+   the .dark class that next-themes puts on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
-  --primary: oklch(0.6 0.2 30);
+  --primary: oklch(0.58 0.2 30);        /* white on it: 4.72:1 */
   --primary-foreground: oklch(1 0 0);
   /* ... all tokens */
 }
@@ -197,9 +201,11 @@ const statusBadgeVariants = cva(
   {
     variants: {
       status: {
+        // Colored text on its own 10% tint is a contrast pair like any other:
+        // measure it. Values and ratios are in "Custom semantic tokens" below.
         active: "bg-success/10 text-success border border-success/20",
         inactive: "bg-muted text-muted-foreground border border-border",
-        pending: "bg-warning/10 text-warning border border-warning/20",
+        pending: "bg-warning/10 text-warning-text border border-warning/20",
         error: "bg-destructive/10 text-destructive border border-destructive/20",
       },
       size: {
@@ -297,15 +303,31 @@ Extend the system when needed:
 
 ```css
 :root {
-  /* Semantic feedback colors */
-  --success: oklch(0.7 0.15 145);
+  /* Semantic feedback colors. Ratios measured on white, WCAG 2 formula. */
+  --success: oklch(0.52 0.13 145);      /* white on it 5.21:1; as text on bg-success/10 4.56:1 */
   --success-foreground: oklch(1 0 0);
-  --warning: oklch(0.75 0.15 75);
-  --warning-foreground: oklch(0.2 0 0);
-  --info: oklch(0.6 0.15 250);
+  --warning: oklch(0.75 0.15 75);       /* fill only: as text on bg-warning/10 it is 2.10:1, fails AA */
+  --warning-foreground: oklch(0.2 0 0); /* on --warning 7.96:1 */
+  --warning-text: oklch(0.53 0.11 75);  /* text and icons: 4.98:1 on bg-warning/10, 5.38:1 on white */
+  --info: oklch(0.52 0.13 250);         /* white on it 5.50:1; as text on bg-info/10 4.79:1 */
   --info-foreground: oklch(1 0 0);
 }
 ```
+
+A status color does two jobs, and one value rarely passes both:
+
+- **Solid fill** under its `-foreground` (a button, a solid badge).
+- **Colored text or icon** on the page or on its own tint (`bg-success/10
+  text-success`).
+
+A green at L 0.7 looks right as a swatch and measures 2.52:1 both ways. Darken
+the token until both pairs pass, as above. A bright hue cannot do it: yellow and
+amber stay bright as a fill with dark text on top, and get a separate, darker
+token for text (`--warning-text`). Same check for `--destructive`: shadcn's
+default measures about 4.0:1 as text on its own 10% tint, so measure it in your
+theme before using the pair on small text. The rule and where the ratio gets
+written down: the `ui-designer` skill, `references/interface-checklist.md`,
+section 3. Dark mode needs its own values and its own measurements.
 
 Then map in `@theme inline`:
 
@@ -315,12 +337,13 @@ Then map in `@theme inline`:
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
+  --color-warning-text: var(--warning-text);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
 }
 ```
 
-Now you can use `bg-success`, `text-warning-foreground`, etc.
+Now you can use `bg-success`, `text-warning-foreground`, `text-warning-text`, etc.
 
 ---
 
@@ -354,16 +377,26 @@ npx shadcn@latest add --help
   --background: oklch(1 0 0);        /* white */
   --foreground: oklch(0.145 0 0);    /* near-black */
   --card: oklch(1 0 0);
-  --primary: oklch(0.6 0.2 30);      /* saturated */
+  --primary: oklch(0.58 0.2 30);     /* saturated; white on it 4.72:1 */
+  --primary-foreground: oklch(1 0 0);
 }
 
 .dark {
   --background: oklch(0.145 0 0);    /* near-black */
   --foreground: oklch(0.985 0 0);    /* near-white */
   --card: oklch(0.2 0 0);            /* slightly lighter than bg */
-  --primary: oklch(0.65 0.15 30);    /* slightly desaturated */
+  --primary: oklch(0.65 0.15 30);    /* lighter and slightly desaturated */
+  --primary-foreground: oklch(0.145 0 0);  /* dark text: 5.73:1. White here is 3.46:1 */
 }
 ```
+
+When `--primary` gets lighter for dark mode, its `-foreground` usually has to
+flip from white to near-black. Redefine the pair, never just the fill.
+
+`.dark` only takes effect with a class-based variant. In Tailwind 4 add
+`@custom-variant dark (&:where(.dark, .dark *));` to the CSS entry file (see
+"Tailwind CSS 4 Token Mapping"). Without it the tokens switch and every `dark:`
+utility keeps following the OS.
 
 **Dark mode rules:**
 - Background hierarchy: darkest furthest back, lighter forward
@@ -372,6 +405,33 @@ npx shadcn@latest add --help
 - Borders: semi-transparent white (rgba(255,255,255,0.1))
 - Elevation comes from lighter surfaces, not shadows
 - Test at night in a dim room
+
+### Theme provider (next-themes)
+
+```tsx
+// app/layout.tsx
+<html lang="en" suppressHydrationWarning>
+  <body>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+    >
+      {children}
+    </ThemeProvider>
+  </body>
+</html>
+```
+
+- `suppressHydrationWarning` goes on `<html>`: next-themes sets the class before
+  React hydrates, and without it every load logs a mismatch.
+- `disableTransitionOnChange` is the mechanism behind the rule "theme switching
+  kills all transitions" (`ui-designer`, `references/interface-checklist.md`,
+  section 4).
+- One mechanism per project: the `.dark` class. Do not add
+  `prefers-color-scheme` media queries next to it; `enableSystem` already reads
+  the OS.
 
 ### Theme toggle
 
@@ -383,19 +443,30 @@ import { Button } from "@/components/ui/button"
 import { Moon, Sun } from "lucide-react"
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
   return (
     <Button
       variant="ghost"
       size="icon"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      aria-label="Toggle theme"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
-      <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+      <Sun className="size-4 dark:hidden" />
+      <Moon className="hidden size-4 dark:block" />
     </Button>
   )
 }
 ```
+
+- Read `resolvedTheme`, not `theme`. With `enableSystem`, `theme` can be
+  `"system"`, and `theme === "dark"` is then false on a dark OS: the first click
+  does nothing visible.
+- The icons switch with `dark:` classes instead of a JS condition, so the
+  server render and the first client render match.
+- An icon-only button needs the `aria-label`.
+- A two-state toggle drops the "follow the system" choice after the first
+  click. Where the product has a settings or account menu, offer Light, Dark and
+  System there.
 
 ---
 

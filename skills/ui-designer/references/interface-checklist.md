@@ -135,10 +135,19 @@ faults.
   Transitions retarget when the user changes their mind mid-animation; keyframes
   run their fixed timeline no matter what. A dropdown that ignores a second click
   feels broken.
-  *Check:* keyframe animations on anything a user can toggle.
-- **Interaction duration stays at or under ~200ms.** Longer reads as lag.
+  *Check:* keyframe animations on anything a user can toggle and that stays
+  mounted: a switch, a chevron, a hover, a collapsing sidebar.
+  *Not a finding:* enter and exit of a library overlay. shadcn's Dialog, Sheet,
+  Popover, Dropdown and Tooltip run `animate-in` / `animate-out` keyframes off
+  Radix's `data-state`, and Radix holds the element until the exit animation
+  ends. That is the library working as designed. Leave the keyframes alone,
+  tune duration and easing through `className` in a wrapper (`duration-200`,
+  `ease-out`), and report only a duration outside the table below.
+- **Durations, curves and magnitudes come from one table:** `polish-and-craft.md`,
+  "Motion numbers". Direct feedback (hover, press, toggle) stays at or under
+  ~200ms; an overlay may take up to 300ms. Longer reads as lag.
 - **Animation magnitude is proportional to the element.** Dialogs fade and scale
-  from ~0.8, not from 0. Buttons press to ~0.96, not to 0.8.
+  from ~0.95, not from 0. Buttons press to ~0.96, not to 0.8.
 - **Exit animations are subtler than enter animations.** Entering earns
   attention; leaving should not demand it. Animate opacity and blur out rather
   than replaying the full entrance in reverse.
